@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0f1c">
+  <title>VOXELIA — Parle avec confiance</title>
+  
+  <!-- CONNEXION GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CONNEXION DE VOTRE FICHIER CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">V</span><span>VOXELIA<small>LANGUAGE STUDIO</small></span></a>
+      <div class="profile-mini"><div class="profile-avatar">YK</div><div><b>Mon espace</b><small>Apprenant débutant</small></div></div>
+      
+      <p class="nav-label">APPRENTISSAGE</p>
+      <button class="nav-item active" data-view="live"><span>◉</span> Conversation Live</button>
+      <button class="nav-item" data-view="pronunciation"><span>◖</span> Prononciation</button>
+      <button class="nav-item" data-view="tongue"><span>✳</span> Virelangues</button>
+      <button class="nav-item" data-view="dictionary"><span>▤</span> Dictionnaire vocal</button>
+      
+      <p class="nav-label">MON PARCOURS</p>
+      <div class="progress-card">
+        <div class="progress-top"><span>Progression</span><b>24%</b></div>
+        <div class="progress-track"><i></i></div>
+        <small>Continue, tu avances !</small>
+      </div>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Prototype interactif <small>v0.2</small></div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">TON COACH LINGUISTIQUE IA</span>
+          <h1>Parle avec confiance.</h1>
+        </div>
+        <div class="top-actions">
+          <select id="languageSelect" aria-label="Langue">
+            <option value="fr-FR">🇫🇷 Français</option>
+            <option value="en-US">🇬🇧 English</option>
+            <option value="es-ES">🇪🇸 Español</option>
+          </select>
+          <div class="top-avatar">YK</div>
+        </div>
+      </header>
+
+      <!-- VUE CONVERSATION LIVE -->
+      <section class="view active" id="view-live">
+        <div class="welcome-row">
+          <div>
+            <h2>Bonjour ! Prêt à progresser ? 👋</h2>
+            <p>Ta professeure virtuelle t'accompagne, à ton rythme.</p>
+          </div>
+          <span class="level-pill">NIVEAU A1 · DÉBUTANT</span>
+        </div>
+
+        <div class="live-grid">
+          <!-- CARTE AVATAR -->
+          <article class="avatar-card">
+            <div class="live-badge"><i></i> ESPACE DE CONVERSATION</div>
+            <div class="avatar-stage" id="avatar-stage">
+              
+              <!-- LE CONTENEUR QUI VA RECEVOIR LIVELAVATAR -->
+              <div id="live-avatar-wrapper">
+                <div class="avatar-placeholder">
+                  <div class="spinner"></div>
+                  <span>Connexion à Amara en cours...</span>
+                </div>
+              </div>
+
+              <div class="avatar-caption">
+                <b>Amara</b>
+                <span>Ta professeure IA</span>
+              </div>
+            </div>
+            <div class="avatar-footer">
+              <span><i class="status-dot"></i> Prête à discuter</span>
+              <span class="secure-label">✦ Espace sécurisé</span>
+            </div>
+          </article>
+
+          <!-- CARTE CONVERSATION -->
+          <article class="conversation-card">
+            <div class="conversation-head">
+              <div>
+                <h3>Conversation guidée</h3>
+                <p>Présente-toi en français ou en anglais.</p>
+              </div>
+              <span class="round-icon">✦</span>
+            </div>
+            
+            <div class="chat-window" id="chatWindow" aria-live="polite">
+              <div class="message assistant">
+                <span class="message-avatar">A</span>
+                <div>
+                  <small>AMARA · PROFESSEURE IA</small>
+                  <p>Bonjour ! Je suis Amara. Aujourd'hui, nous allons pratiquer la conversation. Comment tu t'appelles ?</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="listening-hint" id="listeningHint">Appuie sur le micro et parle naturellement.</div>
+            
+            <div class="chat-controls">
+              <button class="mic-button" id="micButton" title="Parler au micro">🎙</button>
+              <input id="messageInput" type="text" placeholder="Écris ou dicte ta réponse…" autocomplete="off">
+              <button class="send-button" id="sendButton" aria-label="Envoyer">➤</button>
+            </div>
+            <div class="tiny-note">Démo : la voix dépend des capacités de ton navigateur.</div>
+          </article>
+        </div>
+
+        <!-- CARTES D'ACTIONS RAPIDES -->
+        <div class="quick-row">
+          <button class="quick-card" data-go="pronunciation">
+            <span class="quick-icon purple">♫</span>
+            <span><b>Travailler ma prononciation</b><small>Écoute et répète des mots</small></span>
+            <strong>→</strong>
+          </button>
+          <button class="quick-card" data-go="tongue">
+            <span class="quick-icon blue">✳</span>
+            <span><b>Défi virelangue</b><small>Entraîne ta diction</small></span>
+            <strong>→</strong>
+          </button>
+          <button class="quick-card" data-go="dictionary">
+            <span class="quick-icon orange">Aa</span>
+            <span><b>Un mot difficile ?</b><small>Découvre comment le prononcer</small></span>
+            <strong>→</strong>
+          </button>
+        </div>
+      </section>
+
+      <!-- AUTRES VUES -->
+      <section class="view" id="view-pronunciation">
+        <div class="section-heading">
+          <span class="eyebrow">ATELIER VOCAL</span>
+          <h2>La prononciation, pas à pas.</h2>
+          <p>Écoute le mot, répète-le au micro, puis compare la transcription reconnue.</p>
+        </div>
+        <div class="practice-card">
+          <span class="eyebrow">MOT DU JOUR</span>
+          <h3 id="targetWord">Écureuil</h3>
+          <p class="phonetic">/e.ky.ʁœj/</p>
+          <p class="definition">Petit mammifère qui grimpe aux arbres.</p>
+          <div class="practice-actions">
+            <button class="secondary-button" id="listenWord">▶ Écouter le modèle</button>
+            <button class="primary-button" id="recordWord">🎙 Répéter le mot</button>
+          </div>
+          <div class="result-box" id="pronunciationResult">Ta transcription apparaîtra ici après l'enregistrement.</div>
+          <button class="text-button" id="nextWord" style="margin-top: 16px; background:none; border:none; color:var(--accent-blue); cursor:pointer;">Essayer un autre mot →</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-tongue">
+        <div class="section-heading">
+          <span class="eyebrow">DÉFI DE DICTION</span>
+          <h2>Les virelangues.</h2>
+          <p>Répète lentement, puis accélère sans perdre la précision.</p>
+        </div>
+        <div class="practice-card tongue-card">
+          <span class="eyebrow">DÉFI N° 01 · FRANÇAIS</span>
+          <h3>Les chaussettes de l'archiduchesse</h3>
+          <p class="tongue-text">« Les chaussettes de l'archiduchesse sont-elles sèches, archi-sèches ? »</p>
+          <div class="practice-actions">
+            <button class="secondary-button" id="listenTongue">▶ Écouter</button>
+            <button class="primary-button" id="recordTongue">🎙 Je relève le défi</button>
+          </div>
+          <div class="result-box" id="tongueResult">Prêt ? Enregistre ta lecture pour voir ce que le navigateur a compris.</div>
+        </div>
+      </section>
+
+      <section class="view" id="view-dictionary">
+        <div class="section-heading">
+          <span class="eyebrow">DICTIONNAIRE VOCAL</span>
+          <h2>Un mot te résiste ?</h2>
+          <p>Recherche un mot pour entendre une prononciation vocale.</p>
+        </div>
+        <div class="practice-card dictionary-card">
+          <label for="dictionaryInput" style="font-weight: 600; font-size: 14px;">Mot à rechercher</label>
+          <div class="dictionary-search">
+            <input id="dictionaryInput" placeholder="Ex. : particulièrement">
+            <button class="primary-button" id="lookupButton">Rechercher</button>
+          </div>
+          <div class="dictionary-result" id="dictionaryResult" style="margin-top: 20px;">Entre un mot pour commencer.</div>
+        </div>
+      </section>
+
+      <footer>VOXELIA · Prototype Premium · Avatar LiveAvatar connecté.</footer>
+    </main>
+  </div>
+
+  <!-- CONNEXION DE VOTRE FICHIER JS PRINCIPAL -->
+  <script src="app.js"></script>
+</body>
+</html>
+   

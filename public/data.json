@@ -1,0 +1,15 @@
+{
+  "words": [
+    { "word": "Écureuil", "phonetic": "/e.ky.ʁœj/", "definition": "Petit mammifère qui grimpe aux arbres." },
+    { "word": "Particulièrement", "phonetic": "/paʁ.ti.ky.ljɛʁ.mɑ̃/", "definition": "D’une manière spéciale ou remarquable." },
+    { "word": "Anticonstitutionnellement", "phonetic": "/ɑ̃.ti.kɔ̃s.ti.ty.sjɔ.nɛl.mɑ̃/", "definition": "D’une manière contraire à la constitution." },
+    { "word": "Rural", "phonetic": "/ʁy.ʁal/", "definition": "Qui concerne la campagne." }
+  ],
+  "tongueTwisters": [
+    {
+      "title": "Les chaussettes de l'archiduchesse",
+      "text": "Les chaussettes de l'archiduchesse sont-elles sèches, archi-sèches ?",
+      "lang": "fr-FR"
+    }
+  ]
+}
